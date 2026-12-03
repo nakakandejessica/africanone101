@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>African One 101 — Africa to the world. Wear your heritage.</title>
+  <style>
+    :root {
+      --obsidian: #0a0a0c;
+      --charcoal: #141418;
+      --card: #1d1d23;
+      --gold: #d4af37;
+      --champagne: #f3d577;
+      --cream: #f7f1e3;
+      --muted: #b8af9e;
+      --orange: #d95d1a;
+      --emerald: #1f7a4c;
+      --indigo: #2b4380;
+      --hairline: #4a3d1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+    .print-strip {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--orange) 0 24px,
+        var(--gold) 24px 48px,
+        var(--emerald) 48px 72px,
+        var(--indigo) 72px 96px,
+        var(--cream) 96px 120px
+      );
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10,10,12,0.95);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-family: Georgia, serif; font-size: 20px; color: var(--gold); letter-spacing: 0.4px; }
+    .tagline-mini { font-size: 11px; color: var(--champagne); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    select, input, textarea {
+      background: var(--charcoal); color: var(--cream);
+      border: 1px solid var(--hairline); border-radius: 10px;
+      padding: 8px 10px; font-size: 13px;
+    }
+    .btn {
+      background: var(--gold); color: var(--obsidian);
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent; color: var(--gold);
+      border: 1px solid var(--gold); border-radius: 10px; padding: 8px 12px;
+      font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .tape-measure {
+      width: 100%; height: 16px; margin: 12px 0;
+      border: 1.5px solid rgba(212,175,55,0.78);
+      border-radius: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 11px,
+        rgba(212,175,55,0.85) 11px 12.5px
+      );
+      position: relative;
+    }
+    .hero {
+      max-width: 1100px; margin: 16px auto; padding: 22px 18px;
+      background: radial-gradient(circle at top right, rgba(212,175,55,0.18), transparent 55%), var(--charcoal);
+      border: 1px solid var(--gold); border-radius: 20px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      border: 1px solid var(--gold); color: var(--gold); background: var(--obsidian);
+    }
+    .hero h2 { font-family: Georgia, serif; font-size: 28px; margin: 10px 0 4px; color: var(--cream); }
+    .hero p.sub { color: var(--champagne); font-size: 15px; margin-bottom: 12px; }
+    .nav-tabs {
+      max-width: 1100px; margin: 0 auto 12px; padding: 0 16px;
+      display: flex; gap: 8px; overflow-x: auto;
+    }
+    .tab {
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--hairline); background: var(--charcoal);
+      color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--hairline); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card.featured { border-color: var(--gold); }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+    }
+    .badge-verified { background: var(--emerald); color: var(--cream); }
+    .badge-trusted { background: var(--gold); color: var(--obsidian); }
+    .badge-pending { background: #e59a24; color: var(--obsidian); }
+    .price { color: var(--gold); font-weight: 800; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--charcoal); border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--obsidian); font-weight: 700;
+      padding: 10px 18px; border-radius: 999px; display: none; z-index: 120;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-strip"></div>
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-label="Tape measure logo">
+        <circle cx="18" cy="18" r="15" stroke="#d4af37" stroke-width="2" />
+        <path d="M8 18h20M11 14v4M15 15v3M19 14v4M23 15v3M27 14v4" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>African One 101</h1>
+        <div class="tagline-mini">Africa to the world. Wear your heritage.</div>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="currencySelect" aria-label="Currency">
+        <option value="UGX">UGX</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+      <button class="btn-outline" onclick="openModal('authModal')" id="roleBtn">Buyer Preview</button>
+      <button class="btn" onclick="openModal('cartModal')">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="pill">KAMPALA • EAST AFRICA • DIASPORA • PHASE 2 LIVE</span>
+    <h2>Verified African Print Fashion, Fabrics, Home &amp; Art</h2>
+    <p class="sub">Discover Ugandan designers, Makerere students, Kikuubo textile traders, and artisan cooperatives with MoMo escrow &amp; DHL/FedEx/Aramex diaspora shipping.</p>
+    <div class="tape-measure"></div>
+    <div class="row">
+      <input id="searchInput" type="search" placeholder="Search kitenge, gomesi, bark cloth, Muvule..." style="flex:1; min-width:200px;" oninput="renderContent()" />
+      <button class="btn" onclick="switchTab('CUSTOM')">Post Custom Design</button>
+      <button class="btn-outline" onclick="switchTab('HOME_ART')">Explore Home &amp; Art</button>
+    </div>
+  </section>
+
+  <nav class="nav-tabs" id="tabsBar"></nav>
+  <main class="container" id="mainContent"></main>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="row" style="margin-bottom:10px;">
+        <h3 style="color:var(--gold); font-family:Georgia,serif;">Cart &amp; Test Escrow Checkout</h3>
+        <button class="btn-outline" onclick="closeModal('cartModal')">Close</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="tape-measure"></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label class="muted">Delivery Option</label>
+        <select id="deliverySelect" onchange="renderCart()">
+          <option value="BODA">Boda (Kampala) — UGX 10,000</option>
+          <option value="UPCOUNTRY">Courier (Upcountry) — UGX 25,000</option>
+          <option value="PICKUP">Kampala Pickup Hub — UGX 3,000</option>
+          <option value="DHL_UK">DHL Express (UK &amp; Europe Weight Quote)</option>
+          <option value="FEDEX_US">FedEx Intl (USA &amp; Canada Weight Quote)</option>
+          <option value="ARAMEX_EA">Aramex (East Africa Weight Quote)</option>
+        </select>
+        <input id="promoInput" placeholder="Promo Code (HERITAGE10 for 10% off)" oninput="renderCart()" />
+        <select id="paySelect">
+          <option>MTN MoMo (Test Mode Escrow)</option>
+          <option>Airtel Money (Test Mode Escrow)</option>
+          <option>Card / Stripe / Flutterwave Ready (Test Mode)</option>
+        </select>
+        <div id="cartSummary" style="font-size:13px;"></div>
+        <button class="btn" onclick="placeTestOrder()">Pay in Test Escrow Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="row" style="margin-bottom:10px;">
+        <h3 style="color:var(--gold); font-family:Georgia,serif;">Test Accounts &amp; Role Preview</h3>
+        <button class="btn-outline" onclick="closeModal('authModal')">Close</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">Switch roles or use these exact credentials in the Android app:</p>
+      <div id="accountsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FX = { UGX: 1, USD: 0.00027, EUR: 0.00025, GBP: 0.00021 };
+    const SYM = { UGX: 'UGX ', USD: '$', EUR: '€', GBP: '£' };
+    let currency = 'UGX';
+    let activeTab = 'ALL';
+    let currentRole = 'Buyer (Amina Kigozi)';
+    let cart = [];
+
+    const TABS = [
+      ['ALL', 'All Heritage'],
+      ['SHOP', 'Shop'],
+      ['FABRICS', 'Fabrics'],
+      ['CUSTOM', 'Custom Tailoring'],
+      ['CRAFTS', 'Crafts'],
+      ['HOME_ART', 'Home & Art (Phase 2)'],
+      ['CREATORS', 'Creators'],
+      ['LOOKS', 'Complete the Look'],
+      ['SELL', 'Sell With Us'],
+      ['ADMIN', 'Admin Pricing & Payouts']
+    ];
+
+    const PRODUCTS = [
+      { id: 1, section: 'SHOP', cat: 'Women', occ: 'Office', title: 'Kampala Gold-Trim Kitenge Blazer', seller: 'Namono Couture Atelier', badge: 'VERIFIED', price: 215000, orig: 240000, weight: 0.8, mto: true, desc: 'Structured kitenge blazer with satin gold lapel piping.' },
+      { id: 2, section: 'SHOP', cat: 'Women', occ: 'Introductions', title: 'Nile Empress Draped Maxi Gown', seller: 'Namono Couture Atelier', badge: 'VERIFIED', price: 320000, weight: 1.1, mto: true, desc: 'Asymmetric Kwanjula & wedding maxi gown with custom bust fit.' },
+      { id: 3, section: 'SHOP', cat: 'Men', occ: 'Weddings', title: 'Kabalagala Men\'s Royal Tunic Set', seller: 'Namono Couture Atelier', badge: 'VERIFIED', price: 265000, weight: 1.0, mto: true, desc: 'Obsidian cotton senator tunic with gold collar embroidery.' },
+      { id: 4, section: 'SHOP', cat: 'Plus Size', occ: 'Church', title: 'Plus-Size Emerald Wrap Midi Dress', seller: 'Namono Couture Atelier', badge: 'VERIFIED', price: 185000, weight: 0.7, mto: false, desc: 'Generous UK 16-24 wrap cut in emerald-gold kitenge.' },
+      { id: 5, section: 'FABRICS', cat: 'Kitenge', occ: 'Introductions', title: 'Kampala Sunburst Wax Kitenge (Per Yd)', seller: 'Kikuubo Heritage Textiles', badge: 'TRUSTED', price: 18000, swatch: 4000, weight: 0.3, mto: false, desc: 'Min 2 yards or UGX 4,000 swatch. 100% combed cotton.' },
+      { id: 6, section: 'FABRICS', cat: 'Kente', occ: 'Weddings', title: 'Royal Ashanti Gold Kente (6-Yd Piece)', seller: 'Kikuubo Heritage Textiles', badge: 'TRUSTED', price: 135000, swatch: 5000, weight: 1.5, mto: false, desc: 'Full 6-yard ceremonial geometric weave from Kumasi.' },
+      { id: 7, section: 'FABRICS', cat: 'Bark Cloth', occ: 'Weddings', title: 'Buganda Lubugo Hand-Beaten Bark Cloth', seller: 'Kikuubo Heritage Textiles', badge: 'TRUSTED', price: 45000, swatch: 6000, weight: 0.4, mto: false, desc: 'UNESCO-recognized Masaka fig-tree bark cloth.' },
+      { id: 8, section: 'CRAFTS', cat: 'Beadwork', occ: 'Introductions', title: 'Rwenzori Ceremonial Beaded Collar', seller: 'Rwenzori Artisan Guild', badge: 'VERIFIED', price: 125000, weight: 0.4, mto: false, desc: '18 hours of hand-strung glass beadwork & recycled brass.' },
+      { id: 9, section: 'CRAFTS', cat: 'Leather', occ: 'Office', title: 'Hand-Tooled Leather Heritage Clutch', seller: 'Rwenzori Artisan Guild', badge: 'VERIFIED', price: 145000, weight: 0.5, mto: false, desc: 'Full-grain Ugandan leather with geometric tooling.' },
+      { id: 10, section: 'HOME_ART', cat: 'Wall Art', occ: 'Everyday', title: 'Framed Buganda Geometric Bark-Cloth Wall Art', seller: 'Rwenzori Artisan Guild', badge: 'VERIFIED', price: 285000, weight: 3.2, mto: true, desc: '80x60cm gold-leaf bark cloth in solid mahogany gallery frame.' },
+      { id: 11, section: 'HOME_ART', cat: 'Furniture', occ: 'Introductions', title: 'Hand-Carved Muvule Hardwood Royal Stool', seller: 'Rwenzori Artisan Guild', badge: 'VERIFIED', price: 420000, weight: 6.5, mto: true, desc: 'Single-block seasoned Muvule timber with satin beeswax finish.' },
+      { id: 12, section: 'HOME_ART', cat: 'Lighting', occ: 'Christmas', title: 'Tooro Woven Raffia Pendant Lamp Shade', seller: 'Rwenzori Artisan Guild', badge: 'VERIFIED', price: 165000, weight: 1.6, mto: false, desc: '45cm architectural woven raffia dome shade from Fort Portal.' },
+      { id: 13, section: 'HOME_ART', cat: 'Interior Textiles', occ: 'Weddings', title: 'Kitenge & Brass Luxury Throw Cushion Pair', seller: 'Kikuubo Heritage Textiles', badge: 'TRUSTED', price: 115000, weight: 1.4, mto: false, desc: 'Two 50x50cm cushions with gold satin piping.' }
+    ];
+
+    const CREATORS = [
+      { name: 'Namono Couture Atelier', role: 'Designer of the Month • Kampala', badge: 'VERIFIED', story: 'Makerere MTSIFA graduate crafting structured kitenge blazers and modern gomesi silhouettes.' },
+      { name: 'Kikuubo Heritage Textiles', role: 'Trusted Fabric Partner • Kikuubo', badge: 'TRUSTED', story: 'Authentic wax Kitenge, Ghanaian Kente, and Masaka Bark Cloth by the yard, piece, or roll.' },
+      { name: 'Rwenzori Artisan Guild', role: 'New Creator Spotlight • Fort Portal', badge: 'VERIFIED', story: 'Women-led cooperative producing beadwork, raffia lighting, Muvule woodwork & bark-cloth art.' },
+      { name: 'Entebbe Stitch Studio', role: 'Student Designer • Entebbe', badge: 'PENDING', story: 'Pending admin verification before publishing listings.' }
+    ];
+
+    const ACCOUNTS = [
+      ['Admin (Full Control)', 'admin@africanone101.ug', 'Admin@101!'],
+      ['Verified Designer', 'designer@africanone101.ug', 'Seller@101!'],
+      ['Trusted Fabric Seller', 'fabrics@africanone101.ug', 'Seller@101!'],
+      ['Verified Craft Maker', 'crafts@africanone101.ug', 'Seller@101!'],
+      ['Pending Seller', 'pending@africanone101.ug', 'Seller@101!'],
+      ['Buyer 1 (Kampala)', 'buyer1@africanone101.ug', 'Buyer@101!'],
+      ['Buyer 2 (London Diaspora)', 'buyer2@africanone101.ug', 'Buyer@101!']
+    ];
+
+    function fmt(ugx) {
+      const val = ugx * FX[currency];
+      if (currency === 'UGX') return 'UGX ' + Math.round(val).toLocaleString('en-US');
+      return SYM[currency] + val.toFixed(2);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2600);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      renderTabs();
+      renderContent();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabsBar').innerHTML = TABS.map(([id, label]) =>
+        `<button class="tab ${activeTab === id ? 'active' : ''}" onclick="switchTab('${id}')">${label}</button>`
+      ).join('');
+    }
+
+    function addToCart(pid, isSwatch = false) {
+      const p = PRODUCTS.find(x => x.id === pid);
+      if (!p) return;
+      const price = isSwatch ? p.swatch : p.price;
+      const weight = isSwatch ? 0.1 : p.weight;
+      cart.push({ title: isSwatch ? `${p.title} (Swatch)` : p.title, price, weight });
+      document.getElementById('cartCount').textContent = cart.length;
+      showToast(`Added ${isSwatch ? 'swatch' : p.title} to cart`);
+    }
+
+    function renderContent() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const el = document.getElementById('mainContent');
+
+      if (activeTab === 'CREATORS') {
+        el.innerHTML = `<div class="grid">${CREATORS.map(c => `
+          <div class="card featured">
+            <div class="row"><strong>${c.name}</strong><span class="badge badge-${c.badge.toLowerCase()}">${c.badge}</span></div>
+            <div class="muted" style="color:var(--champagne)">${c.role}</div>
+            <p class="muted">${c.story}</p>
+          </div>`).join('')}</div>`;
+        return;
+      }
+
+      if (activeTab === 'CUSTOM') {
+        el.innerHTML = `
+          <div class="card featured" style="margin-bottom:14px;">
+            <h3 style="color:var(--gold); font-family:Georgia,serif;">Custom Tailoring &amp; Design Briefs</h3>
+            <p class="muted">Buyers post occasion, date, budget &amp; tape-measure measurements; Verified designers send quotes with 50% deposit.</p>
+            <div class="grid" style="margin-top:8px;">
+              <div class="card"><strong>Kwanjula Royal Gomesi &amp; Gold Sash</strong><span class="muted">Buyer: Amina Kigozi • Budget ${fmt(480000)}</span><span class="price">Quote: ${fmt(450000)} (Namono Couture • 10 days)</span></div>
+              <div class="card"><strong>Graduation Kitenge Dinner Jacket</strong><span class="muted">Buyer: David Ssempijja (London) • Budget ${fmt(340000)}</span><span class="price">Quote: ${fmt(320000)} (Namono Couture • DHL Ready)</span></div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (activeTab === 'LOOKS') {
+        el.innerHTML = `
+          <div class="card featured">
+            <h3 style="color:var(--gold); font-family:Georgia,serif;">Complete the Look — Kampala Royal Ensemble</h3>
+            <p class="muted">Combines Namono Couture Blazer (${fmt(215000)}) + Kikuubo Sunburst Kitenge (${fmt(18000)}/yd) + Rwenzori Beaded Collar (${fmt(125000)}) in one checkout.</p>
+            <button class="btn" onclick="addToCart(1); addToCart(5); addToCart(8);">Add Complete Look (${fmt(358000)})</button>
+          </div>`;
+        return;
+      }
+
+      if (activeTab === 'SELL') {
+        el.innerHTML = `
+          <div class="card featured">
+            <h3 style="color:var(--gold); font-family:Georgia,serif;">Sell With African One 101</h3>
+            <p class="muted">Submit your name, Kampala/Uganda location, Mobile Money number, National/Student ID photo, and 3–5 work samples. Only Verified or Trusted sellers can publish listings.</p>
+            <button class="btn" onclick="showToast('Use Sell With Us in the Android app to upload ID & 3-5 photos!')">Start Seller Application</button>
+          </div>`;
+        return;
+      }
+
+      if (activeTab === 'ADMIN') {
+        el.innerHTML = `
+          <div class="card featured">
+            <h3 style="color:var(--gold); font-family:Georgia,serif;">Admin Pricing, Fees &amp; MoMo Payouts</h3>
+            <p class="muted">• Search &amp; update any product price (logged to price_history)<br>• Bulk % price changes by category or seller<br>• Commissions: Shop 12% | Fabrics 10% | Crafts 14% | Home &amp; Art 13% | Trusted 8%<br>• One-tap MTN MoMo &amp; Airtel Money disbursement once buyer confirms delivery</p>
+          </div>`;
+        return;
+      }
+
+      const list = PRODUCTS.filter(p => {
+        const secMatch = activeTab === 'ALL' || p.section === activeTab;
+        const qMatch = !q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return secMatch && qMatch;
+      });
+
+      el.innerHTML = `<div class="grid">${list.map(p => `
+        <div class="card ${p.section === 'HOME_ART' ? 'featured' : ''}">
+          <div class="row">
+            <span class="pill">${p.section.replace('_',' & ')}</span>
+            <span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span>
+          </div>
+          <strong style="font-size:15px;">${p.title}</strong>
+          <div class="muted">${p.seller} • ${p.cat} • ${p.weight}kg</div>
+          <div class="muted">${p.desc}</div>
+          <div class="row">
+            <span class="price">${fmt(p.price)}</span>
+            ${p.mto ? '<span class="muted">Made-to-Order</span>' : ''}
+          </div>
+          <div class="row">
+            <button class="btn" style="flex:1;" onclick="addToCart(${p.id})">Add to Cart</button>
+            ${p.swatch ? `<button class="btn-outline" onclick="addToCart(${p.id}, true)">Swatch ${fmt(p.swatch)}</button>` : ''}
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById('cartItems');
+      if (!cart.length) {
+        itemsEl.innerHTML = '<p class="muted">Your cart is empty. Add items from the catalog.</p>';
+      } else {
+        itemsEl.innerHTML = cart.map((c, i) => `
+          <div class="row" style="padding:6px 0; border-bottom:1px solid var(--hairline);">
+            <span>${c.title}</span>
+            <span>${fmt(c.price)} <button class="btn-outline" style="padding:2px 7px;" onclick="cart.splice(${i},1); document.getElementById('cartCount').textContent=cart.length; renderCart();">×</button></span>
+          </div>`).join('');
+      }
+      const sub = cart.reduce((s, c) => s + c.price, 0);
+      const wt = Math.max(0.5, cart.reduce((s, c) => s + c.weight, 0));
+      const promo = (document.getElementById('promoInput').value || '').trim().toUpperCase() === 'HERITAGE10' ? Math.round(sub * 0.1) : 0;
+      const delOpt = document.getElementById('deliverySelect').value;
+      let ship = 10000;
+      if (delOpt === 'UPCOUNTRY') ship = 25000;
+      else if (delOpt === 'PICKUP') ship = 3000;
+      else if (delOpt === 'DHL_UK') ship = Math.round((145000 + wt * 38000) * 1.25);
+      else if (delOpt === 'FEDEX_US') ship = Math.round((165000 + wt * 44000) * 1.15);
+      else if (delOpt === 'ARAMEX_EA') ship = Math.round(45000 + wt * 12000);
+      const total = Math.max(0, sub - promo + ship);
+      document.getElementById('cartSummary').innerHTML = `Subtotal: ${fmt(sub)} | Discount: -${fmt(promo)} | Shipping (${wt.toFixed(1)}kg): ${fmt(ship)}<br><strong style="color:var(--gold)">Total (Test Escrow): ${fmt(total)}</strong>`;
+    }
+
+    function placeTestOrder() {
+      if (!cart.length) return showToast('Cart is empty');
+      cart = [];
+      document.getElementById('cartCount').textContent = '0';
+      closeModal('cartModal');
+      showToast('Test escrow order placed & tracking number generated!');
+    }
+
+    function openModal(id) {
+      if (id === 'cartModal') renderCart();
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      currency = e.target.value;
+      renderContent();
+      renderCart();
+    });
+
+    document.getElementById('accountsList').innerHTML = ACCOUNTS.map(([role, email, pw]) => `
+      <div class="card" style="cursor:pointer;" onclick="currentRole='${role}'; document.getElementById('roleBtn').textContent='${role}'; closeModal('authModal'); showToast('Previewing as ${role}');">
+        <strong>${role}</strong>
+        <span style="color:var(--gold); font-size:12px;">${email} • ${pw}</span>
+      </div>`).join('');
+
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>

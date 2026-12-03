@@ -1,0 +1,6 @@
+{
+  "name": "African One 101",
+  "description": "Africa to the world. Wear your heritage. Verified Ugandan & East African marketplace for print fashion, fabrics, custom tailoring, and handcrafts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
